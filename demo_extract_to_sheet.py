@@ -4,11 +4,18 @@ import datetime
 import re
 import phonenumbers
 import gspread
+import os,json
 from oauth2client.service_account import ServiceAccountCredentials
 
+
 SCOPES = ["https://spreadsheets.google.com/feeds", "https://www.googleapis.com/auth/drive"]
+if os.getenv("GOOGLE_CRED_JSON"):
+    with open("service_account.json", "w") as f:
+        f.write(os.getenv("GOOGLE_CRED_JSON"))
+
 creds = ServiceAccountCredentials.from_json_keyfile_name("service_account.json", SCOPES)
 gc = gspread.authorize(creds)
+
 SPREADSHEET_ID = "16HL1kHsnNjevBHVPqy6rFIix0TyGWhYPxg4IVD7wkEA"
 sheet = gc.open_by_key(SPREADSHEET_ID).sheet1
 
